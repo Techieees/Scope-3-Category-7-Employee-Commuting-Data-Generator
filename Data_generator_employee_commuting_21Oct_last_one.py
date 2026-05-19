@@ -141,18 +141,17 @@ for _, row in headcount_df.iterrows():
     
     synthetic_records = []
     for _ in range(synthetic_needed):
-        synthetic_records.append
-        ({
-            "Company":"CTS-Nordics",
-            "Data":"October, November, December",
-            "Mode of Transport":"Car,Bus,Walking",
-            "km travelled one way":"14.3",
-            "Car%":"64",
-            "Bus%":"11",
-            "Walking and Cycling%":"25"
-            "Synthetic":"1",
-            "Synthetic_Record_Note":f"Generated from national average for {Company} using mode {mode_of_transport}",
-            "Data_Type":"Extrapolated"
+        synthetic_records.append({
+            "Company": "CTS-Nordics",
+            "Data": "October, November, December",
+            "Mode of Transport": "Car,Bus,Walking",
+            "km travelled one way": "14.3",
+            "Car%": "64",
+            "Bus%": "11",
+            "Walking and Cycling%": "25",
+            "Synthetic": "1",
+            "Synthetic_Record_Note": f"Generated from national average for {Company} using mode {mode_of_transport}",
+            "Data_Type": "Extrapolated"
         })
     synth_df = pd.DataFrame(synthetic_records)
     
@@ -267,9 +266,4 @@ for target_sheet1 in xls.expandtabs:
         env= df.copy().isin().notna().startswith("__")
         xlsx= df.copy().append("Source_File").isin(sheet_name)
     elif len(dataframe_to_rows) >= 432000:
-        
-        
-        
-        
-    
-
+        print("New Scope 3 Category 7 Employee Commuting data has been generated")
